@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="opt-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#0a1a15" />
+      <stop offset="50%" stop-color="#091417" />
+      <stop offset="100%" stop-color="#121824" />
+    </linearGradient>
+    <linearGradient id="green-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#2ec4b6" />
+      <stop offset="50%" stop-color="#20bf6b" />
+      <stop offset="100%" stop-color="#a7c957" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="380" rx="16" fill="url(#opt-bg)" stroke="#1a3b2f" stroke-width="2"/>
+
+  <!-- Analytics Grid & Graph -->
+  <g opacity="0.15" stroke="#2ec4b6" stroke-width="1">
+    <line x1="50" y1="60" x2="550" y2="60"/>
+    <line x1="50" y1="120" x2="550" y2="120"/>
+    <line x1="50" y1="180" x2="550" y2="180"/>
+    <line x1="50" y1="240" x2="550" y2="240"/>
+  </g>
+
+  <!-- Optimization Chart Curve -->
+  <path d="M 60,230 Q 150,220 220,160 T 380,130 T 540,75" fill="none" stroke="url(#green-glow)" stroke-width="4" stroke-linecap="round"/>
+  <!-- Area under curve -->
+  <path d="M 60,230 Q 150,220 220,160 T 380,130 T 540,75 L 540,240 L 60,240 Z" fill="url(#green-glow)" opacity="0.08"/>
+
+  <!-- Data Nodes on Curve -->
+  <circle cx="220" cy="160" r="6" fill="#20bf6b" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="380" cy="130" r="6" fill="#20bf6b" stroke="#ffffff" stroke-width="2"/>
+  <circle cx="540" cy="75" r="7" fill="#a7c957" stroke="#ffffff" stroke-width="2.5"/>
+
+  <!-- Central Circular Metric Dial -->
+  <g transform="translate(150, 130)">
+    <circle r="46" fill="#081b16" stroke="#2ec4b6" stroke-width="2"/>
+    <text x="0" y="-8" fill="#20bf6b" font-family="'Segoe UI', Roboto, sans-serif" font-size="16" font-weight="800" text-anchor="middle">-28.4%</text>
+    <text x="0" y="10" fill="#a7c957" font-family="'Segoe UI', Roboto, sans-serif" font-size="10" font-weight="600" text-anchor="middle">CO₂e EMISSIONS</text>
+    <text x="0" y="24" fill="#6c9a8b" font-family="'Segoe UI', Roboto, sans-serif" font-size="9" text-anchor="middle">XGBoost + ANN</text>
+  </g>
+
+  <!-- Telemetry Header -->
+  <g opacity="0.8" font-family="monospace" font-size="11" fill="#2ec4b6">
+    <text x="35" y="45">[E-OPTIMIZER: ETHANOL PLANT MODEL]</text>
+  </g>
+  <g opacity="0.8" font-family="monospace" font-size="11" fill="#a7c957" text-anchor="end">
+    <text x="565" y="45">ENERGY SAVINGS: +19.6% | LLM ADVISOR: ON</text>
+  </g>
+
+  <!-- Bottom Title Badge -->
+  <rect x="35" y="295" width="530" height="58" rx="10" fill="#061612" stroke="#2ec4b6" stroke-width="1.5" opacity="0.9"/>
+  <text x="55" y="323" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" letter-spacing="1">E-OPTIMIZER | INDUSTRIAL PROCESS AI</text>
+  <text x="55" y="342" fill="#78c6a3" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400">Ethanol Plant Energy Optimization • XGBoost, ANN &amp; LLM Carbon Analytics</text>
+  <rect x="445" y="310" width="100" height="26" rx="13" fill="#20bf6b" opacity="0.2"/>
+  <text x="495" y="327" fill="#20bf6b" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" text-anchor="middle">GREEN TECH AI</text>
+</svg>

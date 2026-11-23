@@ -44,16 +44,22 @@
   height: 33%;
   min-height: 50%;
   transition: 0.5s;
-  /* border: 0.5px dashed rgba(255, 255, 255, 0.3); */
+  border: 1.5px solid rgba(0, 240, 255, 0.3);
+  border-radius: 20px;
+  background: rgba(15, 23, 42, 0.7);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5);
   position: relative;
-  padding: 50px;
+  padding: 40px;
   box-sizing: border-box;
 }
 
 .what-noTouch:hover,
 .what-content-active {
   min-height: 67%;
-  padding: 40px 50px;
+  padding: 35px 40px;
+  border-color: #00f0ff;
+  box-shadow: 0 15px 40px rgba(0, 240, 255, 0.22);
 }
 
 .what-noTouch:hover ~ .what-content,
@@ -63,9 +69,19 @@
   padding: 10px 50px;
 }
 .what-content h3 {
-  font-size: 35px;
+  font-size: 32px;
   letter-spacing: 1px;
   margin: 0;
+  background: linear-gradient(135deg, #00f0ff, #10b981);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+.what-content:nth-child(2) h3 {
+  background: linear-gradient(135deg, #38bdf8, #f59e0b);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
 }
 .what-content p {
   font-size: 14px;
@@ -233,11 +249,29 @@
 }
 .what-tags {
   font-size: 13px;
-  font-weight: 400;
-  padding: 2px 7px;
-  background-color: rgba(255, 255, 255, 0.15);
-  border: 1px solid #ffffff50;
+  font-weight: 500;
+  padding: 4px 10px;
+  background-color: rgba(0, 240, 255, 0.08);
+  border: 1px solid rgba(0, 240, 255, 0.35);
   border-radius: 30px;
+  color: #38bdf8;
+  transition: all 0.2s ease;
+}
+.what-tags:hover {
+  background-color: rgba(0, 240, 255, 0.2);
+  border-color: #00f0ff;
+  color: #ffffff;
+  transform: translateY(-2px);
+}
+.what-content:nth-child(2) .what-tags {
+  background-color: rgba(16, 185, 129, 0.08);
+  border-color: rgba(16, 185, 129, 0.35);
+  color: #34d399;
+}
+.what-content:nth-child(2) .what-tags:hover {
+  background-color: rgba(16, 185, 129, 0.2);
+  border-color: #10b981;
+  color: #ffffff;
 }
 @media only screen and (max-width: 1600px) {
   .what-box h2 {

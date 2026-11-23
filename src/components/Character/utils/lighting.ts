@@ -3,9 +3,10 @@ import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
 const setLighting = (scene: THREE.Scene) => {
-  const directionalLight = new THREE.DirectionalLight(0xc7a9ff, 0);
+  // Natural daylight directional light instead of purple
+  const directionalLight = new THREE.DirectionalLight(0xffffff, 0);
   directionalLight.intensity = 0;
-  directionalLight.position.set(-0.47, -0.32, -1);
+  directionalLight.position.set(2, 4, 3);
   directionalLight.castShadow = true;
   directionalLight.shadow.mapSize.width = 1024;
   directionalLight.shadow.mapSize.height = 1024;
@@ -13,7 +14,17 @@ const setLighting = (scene: THREE.Scene) => {
   directionalLight.shadow.camera.far = 50;
   scene.add(directionalLight);
 
-  const pointLight = new THREE.PointLight(0xc2a4ff, 0, 100, 3);
+  // Soft warm ambient fill light
+  const ambientLight = new THREE.AmbientLight(0xfff7ed, 0);
+  scene.add(ambientLight);
+
+  // Warm key light on face
+  const keyLight = new THREE.DirectionalLight(0xffeedd, 0);
+  keyLight.position.set(-1, 3, 5);
+  scene.add(keyLight);
+
+  // Vibrant cyan point light accent instead of purple
+  const pointLight = new THREE.PointLight(0x00f0ff, 0, 100, 2);
   pointLight.position.set(3, 12, 4);
   pointLight.castShadow = true;
   scene.add(pointLight);
@@ -28,28 +39,39 @@ const setLighting = (scene: THREE.Scene) => {
     });
 
   function setPointLight(screenLight: any) {
-    if (screenLight.material.opacity > 0.9) {
+    if (screenLight && screenLight.material && screenLight.material.opacity > 0.9) {
       pointLight.intensity = screenLight.material.emissiveIntensity * 20;
     } else {
       pointLight.intensity = 0;
     }
   }
+
   const duration = 2;
   const ease = "power2.inOut";
   function turnOnLights() {
     gsap.to(scene, {
-      environmentIntensity: 0.64,
+      environmentIntensity: 0.8,
       duration: duration,
       ease: ease,
     });
     gsap.to(directionalLight, {
-      intensity: 1,
+      intensity: 1.3,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(ambientLight, {
+      intensity: 0.65,
+      duration: duration,
+      ease: ease,
+    });
+    gsap.to(keyLight, {
+      intensity: 1.1,
       duration: duration,
       ease: ease,
     });
     gsap.to(".character-rim", {
       y: "55%",
-      opacity: 1,
+      opacity: 0.8,
       delay: 0.2,
       duration: 2,
     });

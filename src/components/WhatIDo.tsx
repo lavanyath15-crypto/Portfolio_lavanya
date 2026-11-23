@@ -87,24 +87,24 @@ const WhatIDo = () => {
             <div className="what-corner"></div>
 
             <div className="what-content-in">
-              <h3>DEVELOP</h3>
-              <h4>Description</h4>
+              <h3>SOFTWARE &amp; IOT</h3>
+              <h4>Development &amp; Engineering</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae.
+                Building resilient software solutions, robust web applications, and connected IoT systems. Experienced in object-oriented programming, real-time sensor integration with ESP32, and database management.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">JavaScript</div>
-                <div className="what-tags">TypeScript</div>
-                <div className="what-tags">Three.js</div>
-                <div className="what-tags">React</div>
-                <div className="what-tags">Css</div>
-                <div className="what-tags">Node.js</div>
-                <div className="what-tags">Next.js</div>
-                <div className="what-tags">Express.js</div>
-                <div className="what-tags">PHP</div>
-                <div className="what-tags">MySql</div>
+                <div className="what-tags">Java</div>
+                <div className="what-tags">Python</div>
+                <div className="what-tags">C / C++</div>
+                <div className="what-tags">Data Structures</div>
+                <div className="what-tags">OOP (C++ &amp; Java)</div>
+                <div className="what-tags">HTML &amp; CSS</div>
+                <div className="what-tags">Web Development</div>
+                <div className="what-tags">ESP32 &amp; IoT</div>
+                <div className="what-tags">Firebase</div>
+                <div className="what-tags">Database Management</div>
+                <div className="what-tags">MySQL</div>
               </div>
               <div className="what-arrow"></div>
             </div>
@@ -128,22 +128,23 @@ const WhatIDo = () => {
             </div>
             <div className="what-corner"></div>
             <div className="what-content-in">
-              <h3>DESIGN</h3>
-              <h4>Description</h4>
+              <h3>AI &amp; SECURITY</h3>
+              <h4>Intelligence &amp; Defense</h4>
               <p>
-                Lorem ipsum dolor sit amet consectetur adipisicing elit. Quas
-                quia aliquid laboriosam ducimus sit molestiae
+                Developing intelligent machine learning systems, autonomous vulnerability assessment tools, and AI agent workflows using advanced data analytics and modern security protocols.
               </p>
-              <h5>Skillset & tools</h5>
+              <h5>Skillset &amp; tools</h5>
               <div className="what-content-flex">
-                <div className="what-tags">Blender</div>
-                <div className="what-tags">Zbrush</div>
-                <div className="what-tags">UI Design</div>
-                <div className="what-tags">Motion</div>
-                <div className="what-tags">Rigging</div>
-                <div className="what-tags">3D Animation</div>
-                <div className="what-tags">Character Design</div>
-                <div className="what-tags">Modelling</div>
+                <div className="what-tags">Pandas &amp; NumPy</div>
+                <div className="what-tags">Matplotlib</div>
+                <div className="what-tags">XGBoost &amp; ANN</div>
+                <div className="what-tags">LLM Architectures</div>
+                <div className="what-tags">Model Context Protocol</div>
+                <div className="what-tags">Cybersecurity</div>
+                <div className="what-tags">Kali Linux</div>
+                <div className="what-tags">Vulnerability Assessment</div>
+                <div className="what-tags">Cisco Networking</div>
+                <div className="what-tags">Cloud Networking</div>
               </div>
               <div className="what-arrow"></div>
             </div>

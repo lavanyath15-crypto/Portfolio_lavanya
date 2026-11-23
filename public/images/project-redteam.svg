@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
+  <defs>
+    <linearGradient id="rt-bg" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#14081c" />
+      <stop offset="50%" stop-color="#0d0a14" />
+      <stop offset="100%" stop-color="#180c10" />
+    </linearGradient>
+    <linearGradient id="rt-glow" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#ff3366" />
+      <stop offset="50%" stop-color="#aa42ff" />
+      <stop offset="100%" stop-color="#ff0055" />
+    </linearGradient>
+    <linearGradient id="shield-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#ff2a6d" stop-opacity="0.8" />
+      <stop offset="100%" stop-color="#9d4edd" stop-opacity="0.3" />
+    </linearGradient>
+  </defs>
+
+  <!-- Background -->
+  <rect width="600" height="380" rx="16" fill="url(#rt-bg)" stroke="#3a1c4d" stroke-width="2"/>
+  
+  <!-- Grid lines -->
+  <g opacity="0.12" stroke="#d48fff" stroke-width="1">
+    <line x1="40" y1="0" x2="40" y2="380" />
+    <line x1="120" y1="0" x2="120" y2="380" />
+    <line x1="200" y1="0" x2="200" y2="380" />
+    <line x1="280" y1="0" x2="280" y2="380" />
+    <line x1="360" y1="0" x2="360" y2="380" />
+    <line x1="440" y1="0" x2="440" y2="380" />
+    <line x1="520" y1="0" x2="520" y2="380" />
+    <line x1="0" y1="60" x2="600" y2="60" />
+    <line x1="0" y1="140" x2="600" y2="140" />
+    <line x1="0" y1="220" x2="600" y2="220" />
+    <line x1="0" y1="300" x2="600" y2="300" />
+  </g>
+
+  <!-- Cyber Shield Graphic -->
+  <g transform="translate(300, 150)">
+    <!-- Outer Glow Circle -->
+    <circle r="95" fill="none" stroke="url(#rt-glow)" stroke-width="2" stroke-dasharray="8 6" opacity="0.6"/>
+    <circle r="75" fill="#1b0e27" stroke="#aa42ff" stroke-width="1.5" opacity="0.8"/>
+    
+    <!-- Shield Shape -->
+    <path d="M 0,-42 C 28,-42 42,-28 42,0 C 42,35 0,55 0,55 C 0,55 -42,35 -42,0 C -42,-28 -28,-42 0,-42 Z"
+          fill="url(#shield-grad)" stroke="#ff3366" stroke-width="2.5" />
+    
+    <!-- Bug / Terminal Pulse inside shield -->
+    <circle cx="0" cy="0" r="10" fill="#ffffff" opacity="0.9" />
+    <line x1="-18" y1="-12" x2="18" y2="12" stroke="#ffffff" stroke-width="2" />
+    <line x1="-18" y1="12" x2="18" y2="-12" stroke="#ffffff" stroke-width="2" />
+  </g>
+
+  <!-- Terminal Code Highlights -->
+  <g opacity="0.65" font-family="monospace" font-size="11" fill="#ff70a6">
+    <text x="35" y="45">[AI RED TEAM: SCANNING TARGET]</text>
+    <text x="35" y="65">&gt; CVE-AUDIT: IN PROGRESS (98.4%)</text>
+    <text x="35" y="85">&gt; EXPLOIT PAYLOAD TEST: PASSED</text>
+  </g>
+  <g opacity="0.65" font-family="monospace" font-size="11" fill="#c77dff" text-anchor="end">
+    <text x="565" y="45">[DEFENSE MODEL: ACTIVE]</text>
+    <text x="565" y="65">VULNERABILITY DETECTED: 0</text>
+    <text x="565" y="85">ZERO-DAY RESILIENCE: 99.8%</text>
+  </g>
+
+  <!-- Bottom Title Badge -->
+  <rect x="35" y="295" width="530" height="58" rx="10" fill="#0c0712" stroke="#aa42ff" stroke-width="1.5" opacity="0.9"/>
+  <text x="55" y="323" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" letter-spacing="1">AUTONOMOUS RED TEAMING AI</text>
+  <text x="55" y="342" fill="#d29bff" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400">Automated Vulnerability Scanner &amp; AI-Powered Web Security Platform</text>
+  <rect x="460" y="310" width="85" height="26" rx="13" fill="#ff2a6d" opacity="0.2"/>
+  <text x="502" y="327" fill="#ff70a6" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" text-anchor="middle">ACTIVE AI</text>
+</svg>
