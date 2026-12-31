@@ -81,6 +81,9 @@
   aspect-ratio: 16 / 10;
   object-fit: cover;
 }
+.work-frame img[hidden] {
+  display: none;
+}
 .work-bar {
   display: flex;
   align-items: center;

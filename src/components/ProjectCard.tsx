@@ -7,11 +7,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
   const [active, setActive] = useState(0);
   const { name, images, live, code } = project;
 
-  // Once the first screenshot is needed, fetch the rest so tabs switch at once.
-  const preload = () =>
-    images.forEach(({ src }) => {
-      new Image().src = src;
-    });
+  // Once the first screenshot is needed, load the rest so tabs switch at once.
+  const [loaded, setLoaded] = useState(false);
 
   return (
     <article
@@ -28,15 +25,22 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               <span>{new URL(live).host}</span>
             </div>
           )}
-          <img
-            loading="lazy" // must come before src to take effect in React
-            decoding="async"
-            onLoad={preload}
-            src={images[active].src}
-            alt={`${name}: ${images[active].label}`}
-            width="1600"
-            height="1000"
-          />
+          {images.map(
+            ({ label, src }, i) =>
+              (i === 0 || loaded) && (
+                <img
+                  key={src}
+                  hidden={i !== active}
+                  loading={i === 0 ? "lazy" : undefined} // keep before src
+                  decoding="async"
+                  onLoad={() => setLoaded(true)}
+                  src={src}
+                  alt={`${name}: ${label}`}
+                  width="1600"
+                  height="1000"
+                />
+              )
+          )}
         </div>
         {images.length > 1 && (
           <div className="work-tabs">

@@ -88,6 +88,9 @@ const Navbar = () => {
         max > 0 ? window.scrollY / max : 0
       })`;
     };
+    // Web fonts change text heights, so measure the page again when they arrive.
+    const onFonts = () => ScrollTrigger.refresh();
+    document.fonts.addEventListener("loadingdone", onFonts);
     window.addEventListener("resize", onResize);
     window.addEventListener("scroll", onScroll, { passive: true });
 
@@ -105,6 +108,7 @@ const Navbar = () => {
     );
 
     return () => {
+      document.fonts.removeEventListener("loadingdone", onFonts);
       window.removeEventListener("resize", onResize);
       window.removeEventListener("scroll", onScroll);
       observer.disconnect();
