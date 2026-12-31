@@ -13,6 +13,9 @@ const ProjectVideo = ({ name, src }: Props) => {
     const video = ref.current;
     if (!video) return;
     video.focus({ preventScroll: true });
+    // Starts as soon as there is something to show; autoPlay waits for far more.
+    // If the browser refuses, the controls are still there.
+    video.play().catch(() => {});
     // Pause once the card is mostly off screen.
     const observer = new IntersectionObserver(
       ([entry]) => {
@@ -32,7 +35,6 @@ const ProjectVideo = ({ name, src }: Props) => {
       aria-label={`${name}: short product video with music`}
       data-cursor="disable"
       controls
-      autoPlay
       playsInline
       onPlay={(event) => {
         for (const other of document.querySelectorAll("video"))
