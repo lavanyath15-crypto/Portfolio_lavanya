@@ -1,6 +1,7 @@
 import { CSSProperties, useState } from "react";
 import { FaGithub } from "react-icons/fa6";
-import { MdArrowOutward, MdCheck } from "react-icons/md";
+import { MdArrowOutward, MdCheck, MdPlayArrow } from "react-icons/md";
+import ProjectVideo from "./ProjectVideo";
 import { Project } from "./projects";
 
 interface Props {
@@ -12,7 +13,8 @@ interface Props {
 
 const ProjectCard = ({ project, index, showImages }: Props) => {
   const [active, setActive] = useState(0);
-  const { name, images, live, code } = project;
+  const { name, images, video, live, code } = project;
+  const [playing, setPlaying] = useState(false);
 
   // The first screenshot downloads first, then the rest. The current one stays
   // up until the chosen one has arrived, so the frame is never blank.
@@ -20,6 +22,7 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
   const [shown, setShown] = useState(0);
 
   const choose = (i: number) => {
+    setPlaying(false);
     setActive(i);
     if (loaded.includes(i)) setShown(i);
   };
@@ -50,7 +53,7 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
                 (i === 0 || loaded.length > 0) && (
                   <img
                     key={src}
-                    hidden={i !== shown}
+                    hidden={playing || i !== shown}
                     decoding="async"
                     onLoad={() => onLoad(i)}
                     src={src}
@@ -60,6 +63,17 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
                   />
                 )
             )}
+            {video && playing && <ProjectVideo name={name} src={video} />}
+            {video && !playing && (
+              <button
+                className="work-play"
+                aria-label={`Watch the ${name} video`}
+                data-cursor="disable"
+                onClick={() => setPlaying(true)}
+              >
+                <MdPlayArrow aria-hidden="true" /> Watch video
+              </button>
+            )}
           </div>
         </div>
         {images.length > 1 && (
@@ -67,7 +81,7 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
             {images.map(({ label }, i) => (
               <button
                 key={label}
-                aria-pressed={i === active}
+                aria-pressed={!playing && i === active}
                 data-cursor="disable"
                 onClick={() => choose(i)}
               >

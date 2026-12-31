@@ -38,7 +38,7 @@ npm run preview
 
 | What | File |
 | --- | --- |
-| Projects | `src/components/projects.ts` (pictures in `public/images`) |
+| Projects | `src/components/projects.ts` (pictures in `public/images`, videos in `public/videos`) |
 | Headline numbers and ticker | `src/components/Highlights.tsx` |
 | Experience and education | `src/components/Career.tsx` |
 | Achievements and certifications | `src/components/Achievements.tsx` |

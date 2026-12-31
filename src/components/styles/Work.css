@@ -75,7 +75,37 @@
   transition: transform 0.25s, box-shadow 0.25s;
 }
 .work-shots {
+  position: relative;
   aspect-ratio: 16 / 10;
+}
+.work-shots video {
+  display: block;
+  width: 100%;
+  height: 100%;
+  background: var(--ink);
+}
+.work-play {
+  position: absolute;
+  bottom: 14px;
+  left: 14px;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 16px 8px 10px;
+  background: var(--accent);
+  border: var(--border);
+  box-shadow: var(--shadow-small);
+  color: var(--ink);
+  font: inherit;
+  font-size: 15px;
+  font-weight: 700;
+  cursor: pointer;
+}
+.work-play svg {
+  font-size: 24px;
+}
+.work-play:hover {
+  background: var(--white);
 }
 .work-frame img {
   display: block;

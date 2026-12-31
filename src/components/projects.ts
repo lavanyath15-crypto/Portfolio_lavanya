@@ -7,6 +7,8 @@ export interface Project {
   accent: string;
   /** The first image is shown first; several images get a switcher. */
   images: { label: string; src: string }[];
+  /** Plays inside the frame. A .webp poster with the same name sits next to it. */
+  video?: string;
   code?: string;
   live?: string;
 }
@@ -30,6 +32,7 @@ export const projects: Project[] = [
       { label: "Overview", src: "/images/eoptimizer-overview.webp" },
       { label: "Models", src: "/images/eoptimizer-models.webp" },
     ],
+    video: "/videos/e-optimizer.mp4",
     code: "https://github.com/lavanyath15-crypto/e-optimizer",
     live: "https://e-optimizer-lava.netlify.app",
   },
@@ -52,6 +55,7 @@ export const projects: Project[] = [
       { label: "Roles", src: "/images/civicconnect-roles.webp" },
       { label: "Dark mode", src: "/images/civicconnect-dark.webp" },
     ],
+    video: "/videos/civicconnect.mp4",
     code: "https://github.com/lavanyath15-crypto/Civic_connect",
     live: "https://civicconnect-three.vercel.app",
   },
