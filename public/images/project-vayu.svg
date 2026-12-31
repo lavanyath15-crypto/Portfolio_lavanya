@@ -1,73 +1,23 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 380" width="100%" height="100%">
-  <defs>
-    <linearGradient id="vayu-bg" x1="0%" y1="0%" x2="100%" y2="100%">
-      <stop offset="0%" stop-color="#05151b" />
-      <stop offset="50%" stop-color="#081014" />
-      <stop offset="100%" stop-color="#081e24" />
-    </linearGradient>
-    <linearGradient id="cyan-glow" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f5d4" />
-      <stop offset="50%" stop-color="#00bbf9" />
-      <stop offset="100%" stop-color="#72efdd" />
-    </linearGradient>
-    <linearGradient id="aqi-meter" x1="0%" y1="0%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#00f5d4" />
-      <stop offset="70%" stop-color="#fee440" />
-      <stop offset="100%" stop-color="#ff0054" />
-    </linearGradient>
-  </defs>
-
-  <!-- Background -->
-  <rect width="600" height="380" rx="16" fill="url(#vayu-bg)" stroke="#113d49" stroke-width="2"/>
-  
-  <!-- Subtle Circuit Grid -->
-  <g opacity="0.15" stroke="#00f5d4" stroke-width="1.2">
-    <path d="M 0,100 L 120,100 L 150,130 L 250,130" fill="none" />
-    <path d="M 600,100 L 480,100 L 450,130 L 350,130" fill="none" />
-    <circle cx="250" cy="130" r="4" fill="#00f5d4" />
-    <circle cx="350" cy="130" r="4" fill="#00f5d4" />
-    <path d="M 50,260 L 150,260 L 180,230 L 230,230" fill="none" />
-    <path d="M 550,260 L 450,260 L 420,230 L 370,230" fill="none" />
-    <circle cx="230" cy="230" r="4" fill="#00f5d4" />
-    <circle cx="370" cy="230" r="4" fill="#00f5d4" />
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 340">
+  <rect width="600" height="340" fill="#6ec1ff"/>
+  <g stroke="#111" stroke-width="6" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="222" y="92" width="180" height="180" fill="#111"/>
+    <rect x="210" y="80" width="180" height="180" fill="#fff"/>
+    <path d="M180 110 H210" fill="none"/>
+    <path d="M390 110 H420" fill="none"/>
+    <path d="M180 150 H210" fill="none"/>
+    <path d="M390 150 H420" fill="none"/>
+    <path d="M180 190 H210" fill="none"/>
+    <path d="M390 190 H420" fill="none"/>
+    <path d="M180 230 H210" fill="none"/>
+    <path d="M390 230 H420" fill="none"/>
+    <circle cx="300" cy="170" r="58" fill="#ffd43b"/>
+    <path d="M300 170 C270 130 310 115 318 132 C326 150 300 170 300 170 C345 145 358 185 340 192 C322 198 300 170 300 170 C318 218 276 222 272 204 C268 186 300 170 300 170" fill="#ff7bac"/>
+    <path d="M50 120 q25 -25 50 0 t50 0" fill="none"/>
+    <path d="M50 170 q25 -25 50 0 t50 0" fill="none"/>
+    <path d="M50 220 q25 -25 50 0 t50 0" fill="none"/>
+    <path d="M450 120 q25 -25 50 0 t50 0" fill="none"/>
+    <path d="M450 170 q25 -25 50 0 t50 0" fill="none"/>
+    <path d="M450 220 q25 -25 50 0 t50 0" fill="none"/>
   </g>
-
-  <!-- Central ESP32 + Air Flow Visual -->
-  <g transform="translate(300, 145)">
-    <!-- Concentric Air Waves -->
-    <circle r="95" fill="none" stroke="url(#cyan-glow)" stroke-width="1.5" stroke-dasharray="10 8" opacity="0.4"/>
-    <circle r="75" fill="none" stroke="#00f5d4" stroke-width="2" stroke-dasharray="6 4" opacity="0.7"/>
-    <circle r="55" fill="#07222b" stroke="#00bbf9" stroke-width="2" opacity="0.9"/>
-
-    <!-- Microcontroller Chip Icon -->
-    <rect x="-24" y="-24" width="48" height="48" rx="6" fill="#03161c" stroke="#00f5d4" stroke-width="2"/>
-    <text x="0" y="5" fill="#00f5d4" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="800" text-anchor="middle">ESP32</text>
-    
-    <!-- Chip Pins -->
-    <line x1="-30" y1="-12" x2="-24" y2="-12" stroke="#00f5d4" stroke-width="2"/>
-    <line x1="-30" y1="0" x2="-24" y2="0" stroke="#00f5d4" stroke-width="2"/>
-    <line x1="-30" y1="12" x2="-24" y2="12" stroke="#00f5d4" stroke-width="2"/>
-    <line x1="24" y1="-12" x2="30" y2="-12" stroke="#00f5d4" stroke-width="2"/>
-    <line x1="24" y1="0" x2="30" y2="0" stroke="#00f5d4" stroke-width="2"/>
-    <line x1="24" y1="12" x2="30" y2="12" stroke="#00f5d4" stroke-width="2"/>
-  </g>
-
-  <!-- IoT Telemetry -->
-  <g opacity="0.8" font-family="monospace" font-size="11" fill="#72efdd">
-    <text x="35" y="45">[PROJECT VAYU: SENSOR TELEMETRY]</text>
-    <text x="35" y="65">AQI: 42 (GOOD) | PURIFIER: ADAPTIVE ON</text>
-    <text x="35" y="85">PM2.5: 11 µg/m³ | CLOUD: FIREBASE LIVE</text>
-  </g>
-  <g opacity="0.8" font-family="monospace" font-size="11" fill="#00bbf9" text-anchor="end">
-    <text x="565" y="45">[ANDROID CONTROLLER: JAVA]</text>
-    <text x="565" y="65">AI PREDICTION: LOW HAZARD</text>
-    <text x="565" y="85">FAN SPEED: OPTIMIZED 45%</text>
-  </g>
-
-  <!-- Bottom Title Badge -->
-  <rect x="35" y="295" width="530" height="58" rx="10" fill="#041217" stroke="#00f5d4" stroke-width="1.5" opacity="0.9"/>
-  <text x="55" y="323" fill="#ffffff" font-family="'Segoe UI', Roboto, sans-serif" font-size="17" font-weight="700" letter-spacing="1">PROJECT VAYU: SMART AQI &amp; PURIFIER</text>
-  <text x="55" y="342" fill="#72efdd" font-family="'Segoe UI', Roboto, sans-serif" font-size="12" font-weight="400">IoT ESP32 Sensors • Adaptive Purification Control • Android &amp; Firebase</text>
-  <rect x="450" y="310" width="95" height="26" rx="13" fill="#00f5d4" opacity="0.2"/>
-  <text x="497" y="327" fill="#00f5d4" font-family="'Segoe UI', Roboto, sans-serif" font-size="11" font-weight="600" text-anchor="middle">IOT ECOSYSTEM</text>
 </svg>

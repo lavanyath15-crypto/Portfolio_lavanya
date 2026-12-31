@@ -1,14 +1,23 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import HoverLinks from "./HoverLinks";
 import { gsap } from "gsap";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
 import "./styles/Navbar.css";
 
 gsap.registerPlugin(ScrollSmoother, ScrollTrigger);
 export let smoother: ScrollSmoother;
 
+const links = [
+  { label: "ABOUT", target: "#about" },
+  { label: "EXPERIENCE", target: "#career" },
+  { label: "PROJECTS", target: "#work" },
+  { label: "ACHIEVEMENTS", target: "#achievements" },
+  { label: "CONTACT", target: "#contact" },
+];
+
 const Navbar = () => {
+  const [open, setOpen] = useState(false);
+
   useEffect(() => {
     smoother = ScrollSmoother.create({
       wrapper: "#smooth-wrapper",
@@ -23,68 +32,53 @@ const Navbar = () => {
     smoother.scrollTop(0);
     smoother.paused(true);
 
-    let links = document.querySelectorAll(".header ul a");
-    links.forEach((elem) => {
-      let element = elem as HTMLAnchorElement;
-      element.addEventListener("click", (e) => {
-        if (window.innerWidth > 1024) {
-          e.preventDefault();
-          let elem = e.currentTarget as HTMLAnchorElement;
-          let section = elem.getAttribute("data-href");
-          smoother.scrollTo(section, true, "top top");
-        }
-      });
-    });
-    window.addEventListener("resize", () => {
-      ScrollSmoother.refresh(true);
-    });
+    const onResize = () => ScrollSmoother.refresh(true);
+    window.addEventListener("resize", onResize);
+    return () => window.removeEventListener("resize", onResize);
   }, []);
-  return (
-    <>
-      <div className="header">
-        <a href="/#" className="navbar-title" data-cursor="disable">
-          LU
-        </a>
-        <a
-          href="mailto:Lavanyath15@gmail.com"
-          className="navbar-connect"
-          data-cursor="disable"
-        >
-          Lavanyath15@gmail.com
-        </a>
-        <ul>
-          <li>
-            <a data-href="#about" href="#about">
-              <HoverLinks text="ABOUT" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#career" href="#career">
-              <HoverLinks text="EXPERIENCE" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#work" href="#work">
-              <HoverLinks text="PROJECTS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#achievements" href="#achievements">
-              <HoverLinks text="ACHIEVEMENTS" />
-            </a>
-          </li>
-          <li>
-            <a data-href="#contact" href="#contact">
-              <HoverLinks text="CONTACT" />
-            </a>
-          </li>
-        </ul>
-      </div>
 
-      <div className="landing-circle1"></div>
-      <div className="landing-circle2"></div>
-      <div className="nav-fade"></div>
-    </>
+  const goTo = (e: React.MouseEvent, target: string) => {
+    setOpen(false);
+    if (window.innerWidth > 1024) {
+      e.preventDefault();
+      smoother.scrollTo(target, true, "top top");
+    }
+  };
+
+  return (
+    <div className="header">
+      <a href="/#" className="navbar-title" data-cursor="disable">
+        LU
+      </a>
+      <a
+        href="mailto:lavanyath15@gmail.com"
+        className="navbar-connect"
+        data-cursor="disable"
+      >
+        lavanyath15@gmail.com
+      </a>
+      <button
+        className="navbar-toggle"
+        aria-expanded={open}
+        aria-controls="navbar-links"
+        onClick={() => setOpen(!open)}
+      >
+        {open ? "CLOSE" : "MENU"}
+      </button>
+      <ul id="navbar-links" className={open ? "navbar-open" : ""}>
+        {links.map(({ label, target }) => (
+          <li key={target}>
+            <a
+              href={target}
+              data-cursor="disable"
+              onClick={(e) => goTo(e, target)}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
   );
 };
 

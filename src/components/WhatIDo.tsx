@@ -2,153 +2,91 @@ import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 
+const skills = [
+  {
+    title: "SOFTWARE & IOT",
+    subtitle: "Web, mobile and hardware",
+    text: "Building web apps, Android apps and connected systems, from React dashboards to ESP32 sensors.",
+    tags: [
+      "Java",
+      "Python",
+      "C / C++",
+      "HTML & CSS",
+      "React",
+      "FastAPI",
+      "Node.js (basics)",
+      "Android",
+      "Firebase",
+      "Supabase",
+      "ESP32",
+    ],
+  },
+  {
+    title: "AI & SECURITY",
+    subtitle: "Data, models and networks",
+    text: "Training neural networks, adding LLM features to apps, and exploring how systems are scanned and secured.",
+    tags: [
+      "Pandas",
+      "NumPy",
+      "Matplotlib",
+      "scikit-learn",
+      "ANN & CNN",
+      "LLM integration",
+      "Port scanning",
+      "JWT auth",
+      "Networking",
+      "Kali Linux (basics)",
+    ],
+  },
+];
+
 const WhatIDo = () => {
-  const containerRef = useRef<(HTMLDivElement | null)[]>([]);
-  const setRef = (el: HTMLDivElement | null, index: number) => {
-    containerRef.current[index] = el;
-  };
+  const boxRef = useRef<HTMLDivElement>(null);
+
+  // Touch screens have no hover, so a tap expands a card instead.
   useEffect(() => {
-    if (ScrollTrigger.isTouch) {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.classList.remove("what-noTouch");
-          container.addEventListener("click", () => handleClick(container));
-        }
-      });
-    }
-    return () => {
-      containerRef.current.forEach((container) => {
-        if (container) {
-          container.removeEventListener("click", () => handleClick(container));
-        }
-      });
+    const box = boxRef.current;
+    if (!box || !ScrollTrigger.isTouch) return;
+    const cards = Array.from(box.children);
+    cards.forEach((card) => card.classList.remove("what-noTouch"));
+    const onClick = (e: MouseEvent) => {
+      const clicked = (e.target as HTMLElement).closest(".what-content");
+      cards.forEach((card) =>
+        card === clicked
+          ? card.classList.toggle("what-content-active")
+          : card.classList.remove("what-content-active")
+      );
     };
+    box.addEventListener("click", onClick);
+    return () => box.removeEventListener("click", onClick);
   }, []);
+
   return (
     <div className="whatIDO">
       <div className="what-box">
         <h2 className="title">
-          W<span className="hat-h2">HAT</span>
+          WHAT
           <div>
             I<span className="do-h2"> DO</span>
           </div>
         </h2>
       </div>
       <div className="what-box">
-        <div className="what-box-in">
-          <div className="what-border2">
-            <svg width="100%">
-              <line
-                x1="0"
-                y1="0"
-                x2="0"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
-              <line
-                x1="100%"
-                y1="0"
-                x2="100%"
-                y2="100%"
-                stroke="white"
-                strokeWidth="2"
-                strokeDasharray="7,7"
-              />
-            </svg>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 0)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="0"
-                  x2="100%"
-                  y2="0"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-
-            <div className="what-content-in">
-              <h3>SOFTWARE &amp; IOT</h3>
-              <h4>Development &amp; Engineering</h4>
-              <p>
-                Building resilient software solutions, robust web applications, and connected IoT systems. Experienced in object-oriented programming, real-time sensor integration with ESP32, and database management.
-              </p>
-              <h5>Skillset &amp; tools</h5>
+        <div className="what-box-in" ref={boxRef}>
+          {skills.map((skill) => (
+            <div className="what-content what-noTouch" key={skill.title}>
+              <h3>{skill.title}</h3>
+              <h4>{skill.subtitle}</h4>
+              <p>{skill.text}</p>
               <div className="what-content-flex">
-                <div className="what-tags">Java</div>
-                <div className="what-tags">Python</div>
-                <div className="what-tags">C / C++</div>
-                <div className="what-tags">Data Structures</div>
-                <div className="what-tags">OOP (C++ &amp; Java)</div>
-                <div className="what-tags">HTML &amp; CSS</div>
-                <div className="what-tags">Web Development</div>
-                <div className="what-tags">ESP32 &amp; IoT</div>
-                <div className="what-tags">Firebase</div>
-                <div className="what-tags">Database Management</div>
-                <div className="what-tags">MySQL</div>
+                {skill.tags.map((tag) => (
+                  <div className="what-tags" key={tag}>
+                    {tag}
+                  </div>
+                ))}
               </div>
-              <div className="what-arrow"></div>
             </div>
-          </div>
-          <div
-            className="what-content what-noTouch"
-            ref={(el) => setRef(el, 1)}
-          >
-            <div className="what-border1">
-              <svg height="100%">
-                <line
-                  x1="0"
-                  y1="100%"
-                  x2="100%"
-                  y2="100%"
-                  stroke="white"
-                  strokeWidth="2"
-                  strokeDasharray="6,6"
-                />
-              </svg>
-            </div>
-            <div className="what-corner"></div>
-            <div className="what-content-in">
-              <h3>AI &amp; SECURITY</h3>
-              <h4>Intelligence &amp; Defense</h4>
-              <p>
-                Developing intelligent machine learning systems, autonomous vulnerability assessment tools, and AI agent workflows using advanced data analytics and modern security protocols.
-              </p>
-              <h5>Skillset &amp; tools</h5>
-              <div className="what-content-flex">
-                <div className="what-tags">Pandas &amp; NumPy</div>
-                <div className="what-tags">Matplotlib</div>
-                <div className="what-tags">XGBoost &amp; ANN</div>
-                <div className="what-tags">LLM Architectures</div>
-                <div className="what-tags">Model Context Protocol</div>
-                <div className="what-tags">Cybersecurity</div>
-                <div className="what-tags">Kali Linux</div>
-                <div className="what-tags">Vulnerability Assessment</div>
-                <div className="what-tags">Cisco Networking</div>
-                <div className="what-tags">Cloud Networking</div>
-              </div>
-              <div className="what-arrow"></div>
-            </div>
-          </div>
+          ))}
         </div>
       </div>
     </div>
@@ -156,18 +94,3 @@ const WhatIDo = () => {
 };
 
 export default WhatIDo;
-
-function handleClick(container: HTMLDivElement) {
-  container.classList.toggle("what-content-active");
-  container.classList.remove("what-sibling");
-  if (container.parentElement) {
-    const siblings = Array.from(container.parentElement.children);
-
-    siblings.forEach((sibling) => {
-      if (sibling !== container) {
-        sibling.classList.remove("what-content-active");
-        sibling.classList.toggle("what-sibling");
-      }
-    });
-  }
-}

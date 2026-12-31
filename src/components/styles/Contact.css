@@ -1,157 +1,85 @@
 .contact-section {
-  margin: auto;
-  padding-bottom: 100px;
-  margin-top: 100px;
-  width: var(--cWidth);
-  max-width: var(--cMaxWidth);
+  margin: 100px auto 0;
+  padding-bottom: 110px;
 }
-
-.contact-section h3 {
-  font-size: 60px;
-  font-weight: 500;
-  text-transform: uppercase;
-  margin: 0 0 40px 0;
-  background: linear-gradient(135deg, #00f0ff 0%, #10b981 60%, #ffffff 100%);
-  background-clip: text;
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  color: transparent;
+.contact-section .section-heading {
+  background: var(--pink);
 }
-
 .contact-flex {
-  display: flex;
-  justify-content: space-between;
-  gap: 25px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
 }
-
-.contact-flex h4 {
-  font-weight: 600;
-  margin: 0;
-  color: #38bdf8;
-  font-size: 14px;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-}
-
 .contact-box {
   display: flex;
   flex-direction: column;
-  padding: 35px 30px;
-  border: 1.5px solid rgba(0, 240, 255, 0.3);
-  border-radius: 20px;
-  background: rgba(15, 23, 42, 0.7);
-  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5), 0 0 20px rgba(0, 240, 255, 0.08);
-  backdrop-filter: blur(12px);
-  flex: 1;
-  transition: all 0.3s ease;
-  box-sizing: border-box;
+  padding: 28px 26px;
+  background: var(--white);
+  border: var(--border);
+  box-shadow: var(--shadow);
 }
-
-.contact-box:hover {
-  border-color: #00f0ff;
-  box-shadow: 0 18px 45px rgba(0, 240, 255, 0.2);
-  transform: translateY(-4px);
-}
-
-.contact-box:nth-child(2) {
-  border-color: rgba(16, 185, 129, 0.35);
-}
-
-.contact-box:nth-child(2):hover {
-  border-color: #10b981;
-  box-shadow: 0 18px 45px rgba(16, 185, 129, 0.2);
-}
-
 .contact-box:nth-child(3) {
-  border-color: rgba(56, 189, 248, 0.35);
+  background: var(--yellow);
 }
-
-.contact-box:nth-child(3):hover {
-  border-color: #38bdf8;
-  box-shadow: 0 18px 45px rgba(56, 189, 248, 0.2);
+.contact-box h4 {
+  width: fit-content;
+  margin: 0;
+  padding: 1px 9px;
+  font-size: 14px;
+  font-weight: 700;
+  text-transform: uppercase;
+  background: var(--green);
+  border: 2px solid var(--ink);
 }
-
-.contact-flex p {
-  margin-top: 8px;
-  margin-bottom: 20px;
-  font-size: 16px;
-  font-weight: 400;
-  color: #e2e8f0;
+.contact-box p {
+  margin: 8px 0 20px;
+  font-size: 17px;
+  font-weight: 500;
+  overflow-wrap: anywhere;
 }
-
-.contact-flex p a:hover {
-  color: #00f0ff;
+.contact-box p a:hover,
+.contact-box small a {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
 }
-
-a.contact-social {
-  font-size: 20px;
-  border-bottom: 1px solid rgba(56, 189, 248, 0.3);
-  padding: 10px 0;
+.contact-social {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  color: #f1f5f9;
-  transition: all 0.2s ease;
+  margin-top: 16px;
+  padding: 9px 14px;
+  font-size: 18px;
+  font-weight: 700;
+  background: var(--blue);
+  border: var(--border);
+  box-shadow: var(--shadow-small);
+  transition: transform 0.1s, box-shadow 0.1s;
 }
-
-a.contact-social:hover {
-  color: #00f0ff;
-  border-color: #00f0ff;
-  padding-left: 6px;
+.contact-social:hover {
+  transform: translate(3px, 3px);
+  box-shadow: none;
 }
-
-.contact-box h2 {
-  font-weight: 500;
+.contact-box h3 {
+  margin: 0 0 24px;
+  font-family: var(--heading);
   font-size: 22px;
-  line-height: 1.4;
-  margin: 0 0 15px 0;
-  color: #ffffff;
+  font-weight: 400;
+  line-height: 1.3;
 }
-
-.contact-box h2>span {
-  color: #00f0ff;
+.contact-box h5 {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  margin: auto 0 4px;
+  font-size: 16px;
   font-weight: 700;
 }
-
-.contact-box h5 {
-  font-size: 16px;
-  font-weight: 400;
-  line-height: 20px;
-  display: flex;
-  gap: 8px;
-  align-items: center;
-  color: #94a3b8;
-  margin: auto 0 0 0;
+.contact-box small {
+  font-size: 13px;
+  font-weight: 500;
 }
-
-@media only screen and (max-width: 1600px) {
-  .contact-section h3 {
-    font-size: 50px;
-  }
-}
-
-@media only screen and (max-width: 1300px) {
-  .contact-section h3 {
-    font-size: 40px;
-  }
-}
-
-@media only screen and (max-width: 900px) {
+@media only screen and (max-width: 1100px) {
   .contact-flex {
-    flex-direction: column;
-    gap: 25px;
-  }
-
-  .contact-box {
-    padding: 25px 20px;
-  }
-
-  .contact-section {
-    margin-top: 50px;
-    padding-bottom: 50px;
-  }
-
-  .contact-container {
-    width: 100%;
+    grid-template-columns: 1fr;
   }
 }

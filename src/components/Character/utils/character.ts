@@ -29,6 +29,7 @@ const setCharacter = (
             character = gltf.scene;
 
             // Decouple materials and add vivid colors to the character
+            // (GLTFLoader strips dots from node names: "BODY.SHIRT" -> "BODYSHIRT")
             character.traverse((child: any) => {
               if (child.isMesh) {
                 const mesh = child as THREE.Mesh;
@@ -40,8 +41,8 @@ const setCharacter = (
                   const mat = (mesh.material as THREE.Material).clone() as any;
 
                   if (
-                    child.name === "Plane.007" ||
-                    child.name === "Ear.001" ||
+                    child.name === "Plane007" ||
+                    child.name === "Ear001" ||
                     child.name === "Neck" ||
                     child.name === "Hand"
                   ) {
@@ -49,7 +50,7 @@ const setCharacter = (
                     mat.color = new THREE.Color("#e6b291");
                     mat.roughness = 0.52;
                     mat.metalness = 0.02;
-                  } else if (child.name === "BODY.SHIRT") {
+                  } else if (child.name === "BODYSHIRT") {
                     // Vibrant modern tech cyan-blue tee
                     mat.color = new THREE.Color("#0284c7");
                     mat.roughness = 0.6;
@@ -76,7 +77,7 @@ const setCharacter = (
                     mat.color = new THREE.Color("#181519");
                     mat.roughness = 0.4;
                   } else if (
-                    child.name === "Cube.002" ||
+                    child.name === "Cube002" ||
                     child.name === "Keyboard"
                   ) {
                     // Sleek slate metallic desk accessories

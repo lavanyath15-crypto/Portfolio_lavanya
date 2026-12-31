@@ -1,7 +1,7 @@
 import { gsap } from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { ScrollSmoother } from "gsap-trial/ScrollSmoother";
-import { SplitText } from "gsap-trial/SplitText";
+import { ScrollSmoother } from "gsap/ScrollSmoother";
+import { SplitText } from "gsap/SplitText";
 
 interface ParaElement extends HTMLElement {
   anim?: gsap.core.Animation;
@@ -27,8 +27,7 @@ export default function setSplitText() {
     }
 
     para.split = new SplitText(para, {
-      type: "lines,words",
-      linesClass: "split-line",
+      type: "words",
     });
 
     para.anim = gsap.fromTo(
@@ -76,5 +75,6 @@ export default function setSplitText() {
     );
   });
 
-  ScrollTrigger.addEventListener("refresh", () => setSplitText());
+  // Same function reference, so GSAP registers it only once.
+  ScrollTrigger.addEventListener("refresh", setSplitText);
 }

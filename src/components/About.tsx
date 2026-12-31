@@ -6,7 +6,10 @@ const About = () => {
       <div className="about-me">
         <h3 className="title">About Me</h3>
         <p className="para">
-          Software Engineering student with hands-on experience developing projects in web development, artificial intelligence, IoT, and cybersecurity. Familiar with Java, Python, and front-end technologies, with a strong interest in problem-solving and building practical software solutions. Eager to apply technical knowledge, contribute to collaborative development teams, and gain industry experience through software engineering internships.
+          B.Tech Software Engineering student who has built projects in AI, IoT,
+          cybersecurity and Android development using Java and Python. Seeking a
+          software engineering internship to contribute to a development team and
+          build practical software.
         </p>
       </div>
     </div>
