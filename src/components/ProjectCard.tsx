@@ -3,11 +3,18 @@ import { FaGithub } from "react-icons/fa6";
 import { MdArrowOutward, MdCheck } from "react-icons/md";
 import { Project } from "./projects";
 
-const ProjectCard = ({ project, index }: { project: Project; index: number }) => {
+interface Props {
+  project: Project;
+  index: number;
+  /** False until the reader scrolls, so the first screen loads faster. */
+  showImages: boolean;
+}
+
+const ProjectCard = ({ project, index, showImages }: Props) => {
   const [active, setActive] = useState(0);
   const { name, images, live, code } = project;
 
-  // Once the first screenshot is needed, load the rest so tabs switch at once.
+  // The first screenshot goes first, then the rest so tabs switch at once.
   const [loaded, setLoaded] = useState(false);
 
   return (
@@ -25,22 +32,24 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
               <span>{new URL(live).host}</span>
             </div>
           )}
-          {images.map(
-            ({ label, src }, i) =>
-              (i === 0 || loaded) && (
-                <img
-                  key={src}
-                  hidden={i !== active}
-                  loading={i === 0 ? "lazy" : undefined} // keep before src
-                  decoding="async"
-                  onLoad={() => setLoaded(true)}
-                  src={src}
-                  alt={`${name}: ${label}`}
-                  width="1600"
-                  height="1000"
-                />
-              )
-          )}
+          <div className="work-shots">
+            {images.map(
+              ({ label, src }, i) =>
+                showImages &&
+                (i === 0 || loaded) && (
+                  <img
+                    key={src}
+                    hidden={i !== active}
+                    decoding="async"
+                    onLoad={() => setLoaded(true)}
+                    src={src}
+                    alt={`${name}: ${label}`}
+                    width="1600"
+                    height="1000"
+                  />
+                )
+            )}
+          </div>
         </div>
         {images.length > 1 && (
           <div className="work-tabs">

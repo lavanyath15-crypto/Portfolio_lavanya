@@ -5,6 +5,7 @@ import { useGSAP } from "@gsap/react";
 import ProjectCard from "./ProjectCard";
 import { projects } from "./projects";
 import { scrollToPosition } from "./Navbar";
+import { useSeen } from "./utils/useSeen";
 import "./styles/Work.css";
 
 gsap.registerPlugin(useGSAP);
@@ -13,6 +14,8 @@ const Work = () => {
   const flexRef = useRef<HTMLDivElement>(null);
   const barRef = useRef<HTMLDivElement>(null);
   const countRef = useRef<HTMLSpanElement>(null);
+
+  const showImages = useSeen("#about, #work");
 
   // Distance from the resting position until the last card is fully in view.
   const distance = () => {
@@ -74,7 +77,12 @@ const Work = () => {
         </div>
         <div className="work-flex" ref={flexRef} onFocus={onFocus}>
           {projects.map((project, index) => (
-            <ProjectCard project={project} index={index} key={project.name} />
+            <ProjectCard
+              project={project}
+              index={index}
+              showImages={showImages}
+              key={project.name}
+            />
           ))}
         </div>
       </div>

@@ -74,11 +74,13 @@
   overflow: hidden;
   transition: transform 0.25s, box-shadow 0.25s;
 }
+.work-shots {
+  aspect-ratio: 16 / 10;
+}
 .work-frame img {
   display: block;
   width: 100%;
-  height: auto;
-  aspect-ratio: 16 / 10;
+  height: 100%;
   object-fit: cover;
 }
 .work-frame img[hidden] {
