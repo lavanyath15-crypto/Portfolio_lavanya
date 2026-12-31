@@ -14,8 +14,19 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
   const [active, setActive] = useState(0);
   const { name, images, live, code } = project;
 
-  // The first screenshot goes first, then the rest so tabs switch at once.
-  const [loaded, setLoaded] = useState(false);
+  // The first screenshot downloads first, then the rest. The current one stays
+  // up until the chosen one has arrived, so the frame is never blank.
+  const [loaded, setLoaded] = useState<number[]>([]);
+  const [shown, setShown] = useState(0);
+
+  const choose = (i: number) => {
+    setActive(i);
+    if (loaded.includes(i)) setShown(i);
+  };
+  const onLoad = (i: number) => {
+    setLoaded((list) => [...list, i]);
+    if (i === active) setShown(i);
+  };
 
   return (
     <article
@@ -36,16 +47,16 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
             {images.map(
               ({ label, src }, i) =>
                 showImages &&
-                (i === 0 || loaded) && (
+                (i === 0 || loaded.length > 0) && (
                   <img
                     key={src}
-                    hidden={i !== active}
+                    hidden={i !== shown}
                     decoding="async"
-                    onLoad={() => setLoaded(true)}
+                    onLoad={() => onLoad(i)}
                     src={src}
                     alt={`${name}: ${label}`}
-                    width="1600"
-                    height="1000"
+                    width="1280"
+                    height="800"
                   />
                 )
             )}
@@ -58,7 +69,7 @@ const ProjectCard = ({ project, index, showImages }: Props) => {
                 key={label}
                 aria-pressed={i === active}
                 data-cursor="disable"
-                onClick={() => setActive(i)}
+                onClick={() => choose(i)}
               >
                 {label}
               </button>
