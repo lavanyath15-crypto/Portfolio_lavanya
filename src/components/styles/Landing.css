@@ -193,6 +193,7 @@
   display: none;
 }
 .landing-shapes svg,
+.shape-bat,
 .shape-ring {
   position: absolute;
   box-sizing: border-box;
@@ -284,6 +285,14 @@
     width: 62px;
     fill: var(--green);
     animation-delay: -4s;
+  }
+  .shape-bat {
+    top: 14%;
+    left: 21%;
+    font-size: 72px;
+    line-height: 1;
+    filter: drop-shadow(4px 4px 0 var(--ink));
+    animation-delay: -1s;
   }
   .shape-ring {
     right: 25%;

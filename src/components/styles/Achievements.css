@@ -7,7 +7,6 @@
 }
 .achievements-grid {
   display: grid;
-  grid-template-columns: 1.7fr 1fr;
   gap: 32px;
 }
 .achievement-card {
@@ -17,10 +16,6 @@
   box-shadow: var(--shadow);
 }
 .achievement-card:nth-child(2) {
-  background: var(--pink);
-}
-.achievement-card:nth-child(3) {
-  grid-column: 1 / -1;
   background: var(--green);
 }
 .card-header {
@@ -44,16 +39,13 @@
 }
 .achievement-list {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 16px;
   margin: 0;
   padding: 0;
   list-style: none;
 }
 .achievement-card:nth-child(2) .achievement-list {
-  grid-template-columns: 1fr;
-}
-.achievement-card:nth-child(3) .achievement-list {
   grid-template-columns: repeat(5, 1fr);
 }
 .achievement-list li {
@@ -82,7 +74,7 @@
   font-weight: 500;
 }
 @media only screen and (max-width: 1300px) {
-  .achievement-card:nth-child(3) .achievement-list {
+  .achievement-card:nth-child(2) .achievement-list {
     grid-template-columns: repeat(3, 1fr);
   }
 }
@@ -90,9 +82,8 @@
   .achievements-section {
     padding: 80px 0;
   }
-  .achievements-grid,
   .achievement-list,
-  .achievement-card:nth-child(3) .achievement-list {
+  .achievement-card:nth-child(2) .achievement-list {
     grid-template-columns: 1fr;
   }
   .achievement-card {

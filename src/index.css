@@ -140,6 +140,10 @@ body {
   margin: auto;
   position: relative;
 }
+/* Lets the cricket background sit behind the sections but above the page */
+#smooth-content > .container-main {
+  isolation: isolate;
+}
 .split-line {
   overflow: hidden;
 }
@@ -153,7 +157,7 @@ body {
   width: 100%;
   position: relative;
   height: var(--vh);
-  margin-top: 60px;
+  margin-top: 0;
   background: var(--lilac);
   border-top: var(--border);
   border-bottom: var(--border);
@@ -173,6 +177,9 @@ body {
   border: var(--border);
   box-shadow: var(--shadow);
   transform: translateX(-50%) rotate(1.5deg);
+}
+.tech-canvas {
+  height: 100%;
 }
 @media screen and (min-width: 768px) {
   body {

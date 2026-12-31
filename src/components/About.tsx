@@ -5,6 +5,7 @@ const facts = [
   { label: "Degree", value: "B.Tech, MIT Academy of Engineering" },
   { label: "Graduating", value: "2028" },
   { label: "Based in", value: "Pune, India" },
+  { label: "Off screen", value: "🏏 College cricket team captain" },
 ];
 
 const About = () => {

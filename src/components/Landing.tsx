@@ -18,6 +18,7 @@ const Landing = ({ children }: PropsWithChildren) => {
             <path d="M36 6h28v30h30v28H64v30H36V64H6V36h30Z" />
           </svg>
           <div className="shape-ring"></div>
+          <span className="shape-bat">🏏</span>
         </div>
         <div className="landing-intro">
           <p className="landing-hello">Hello! I'm</p>

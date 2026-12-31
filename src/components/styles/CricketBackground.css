@@ -1,0 +1,36 @@
+/* Sits behind every card; coloured sections cover it */
+.cricket-background {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+  user-select: none;
+}
+.cricket-background span {
+  position: absolute;
+  top: calc(620px + var(--i) * 390px);
+  left: 1.4%;
+  font-size: 62px;
+  line-height: 1;
+  filter: drop-shadow(3px 3px 0 var(--ink));
+  transform: rotate(-18deg);
+}
+.cricket-background span:nth-child(even) {
+  left: auto;
+  right: 1.6%;
+  transform: rotate(16deg);
+}
+.cricket-background span:nth-child(4n + 2) {
+  font-size: 34px;
+}
+@media only screen and (max-width: 900px) {
+  .cricket-background span {
+    top: calc(900px + var(--i) * 330px);
+    left: 8%;
+    font-size: 40px;
+  }
+  .cricket-background span:nth-child(even) {
+    right: 8%;
+  }
+}

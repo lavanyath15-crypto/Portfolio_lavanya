@@ -7,6 +7,12 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
   const [active, setActive] = useState(0);
   const { name, images, live, code } = project;
 
+  // The other screenshots download when someone reaches for the tabs.
+  const preload = () =>
+    images.forEach(({ src }) => {
+      new Image().src = src;
+    });
+
   return (
     <article
       className="work-box"
@@ -23,6 +29,8 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
             </div>
           )}
           <img
+            loading="lazy" // must come before src to take effect in React
+            decoding="async"
             src={images[active].src}
             alt={`${name}: ${images[active].label}`}
             width="1600"
@@ -30,7 +38,11 @@ const ProjectCard = ({ project, index }: { project: Project; index: number }) =>
           />
         </div>
         {images.length > 1 && (
-          <div className="work-tabs">
+          <div
+            className="work-tabs"
+            onPointerEnter={preload}
+            onFocus={preload}
+          >
             {images.map(({ label }, i) => (
               <button
                 key={label}

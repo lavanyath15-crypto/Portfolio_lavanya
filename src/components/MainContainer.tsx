@@ -1,19 +1,20 @@
-import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
+import { PropsWithChildren, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Achievements from "./Achievements";
 import Highlights from "./Highlights";
 import Contact from "./Contact";
+import Cricket from "./Cricket";
+import CricketBackground from "./CricketBackground";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
 import Navbar from "./Navbar";
 import SocialIcons from "./SocialIcons";
+import TechStack from "./TechStack";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
 import { observeReveals } from "./utils/reveal";
-
-const TechStack = lazy(() => import("./TechStack"));
 
 const MainContainer = ({ children }: PropsWithChildren) => {
   const [isDesktopView, setIsDesktopView] = useState<boolean>(
@@ -43,6 +44,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
       <div id="smooth-wrapper">
         <div id="smooth-content">
           <div className="container-main">
+            <CricketBackground />
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />
@@ -50,11 +52,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Career />
             <Work />
             <Achievements />
-            {isDesktopView && (
-              <Suspense fallback={<div>Loading....</div>}>
-                <TechStack />
-              </Suspense>
-            )}
+            <Cricket />
+            {isDesktopView && <TechStack />}
             <Contact />
           </div>
         </div>

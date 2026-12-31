@@ -8,8 +8,8 @@ My personal portfolio: a neubrutalist single-page site with an interactive 3D ch
 
 | Project | Built with | Links |
 | --- | --- | --- |
-| **CivicConnect**: civic issue reporting and university collaboration | React, Node.js, Express, MongoDB | [Live](https://civicconnect-three.vercel.app) · [Code](https://github.com/lavanyath15-crypto/Civic_connect) |
 | **E-Optimizer**: energy optimization for ethanol plants | React, TypeScript, Python, scikit-learn, Supabase | [Live](https://e-optimizer-lava.netlify.app) · [Code](https://github.com/lavanyath15-crypto/e-optimizer) |
+| **CivicConnect**: civic issue reporting and university collaboration | React, Node.js, Express, MongoDB | [Live](https://civicconnect-three.vercel.app) · [Code](https://github.com/lavanyath15-crypto/Civic_connect) |
 | **Project Vayu**: smart air quality monitoring and purification | ESP32, Java, Android, Firebase | |
 | **ART-AI**: autonomous red teaming AI | React, FastAPI, SQLAlchemy, JWT | [Code](https://github.com/lavanyath15-crypto/ART-AI) |
 | **Digit Classifier**: handwritten digit recognition | Python, TensorFlow | |
@@ -42,6 +42,7 @@ npm run preview
 | Headline numbers and ticker | `src/components/Highlights.tsx` |
 | Experience and education | `src/components/Career.tsx` |
 | Achievements and certifications | `src/components/Achievements.tsx` |
+| Cricket and leadership | `src/components/Cricket.tsx` |
 | Skills | `src/components/WhatIDo.tsx`, `src/components/TechStack.tsx` |
 | Link preview (title, description, picture) | `index.html`, `public/images/social-preview.png` |
 | Contact links | `src/components/Contact.tsx`, `src/components/SocialIcons.tsx` |

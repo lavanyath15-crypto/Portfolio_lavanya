@@ -53,6 +53,10 @@
 .about-facts div:nth-child(4) {
   background: var(--lilac);
 }
+.about-facts div:nth-child(5) {
+  grid-column: 1 / -1;
+  background: var(--white);
+}
 .about-facts dt {
   font-size: 13px;
   font-weight: 700;

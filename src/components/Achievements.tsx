@@ -1,24 +1,29 @@
 import { FaTrophy, FaCertificate } from "react-icons/fa6";
-import { MdSportsCricket } from "react-icons/md";
 import "./styles/Achievements.css";
 
 const groups = [
   {
-    title: "Hackathons",
+    title: "Hackathons & Innovation Contests",
     icon: <FaTrophy />,
     items: [
       { name: "Nirman 4.0 Hackathon", detail: "Finalist", top: true },
+      {
+        name: "PCCOE International Grand Challenge",
+        detail: "Finalist",
+        top: true,
+      },
+      {
+        name: "Seva First Innovation Challenge",
+        detail: "Finalist",
+        top: true,
+      },
+      {
+        name: "KPIT Sparkle",
+        detail: "Finalist, student innovation contest",
+        top: true,
+      },
       { name: "Unleash LLM", detail: "Cleared Round 2" },
       { name: "Smart India Hackathon (SIH)", detail: "Participant" },
-      { name: "PCCOE International Grand Hackathon", detail: "Participant" },
-    ],
-  },
-  {
-    title: "Sports",
-    icon: <MdSportsCricket />,
-    items: [
-      { name: "Cricket, Under-14", detail: "Played at BCCI level" },
-      { name: "Cricket, Under-16", detail: "Played at BCCI level" },
     ],
   },
   {

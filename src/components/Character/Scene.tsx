@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import * as THREE from "three";
 import setCharacter from "./utils/character";
-import setLighting from "./utils/lighting";
+import setLighting, { LitMesh } from "./utils/lighting";
 import { useLoading } from "../../context/LoadingProvider";
 import handleResize from "./utils/resizeUtils";
 import {
@@ -45,7 +45,7 @@ const Scene = () => {
       camera.updateProjectionMatrix();
 
       let headBone: THREE.Object3D | null = null;
-      let screenLight: any | null = null;
+      let screenLight: LitMesh | null = null;
       let mixer: THREE.AnimationMixer;
 
       const clock = new THREE.Clock();
@@ -58,13 +58,15 @@ const Scene = () => {
         .then((gltf) => {
         if (gltf) {
           const animations = setAnimations(gltf);
-          hoverDivRef.current && animations.hover(gltf, hoverDivRef.current);
+          if (hoverDivRef.current) {
+            animations.hover(gltf, hoverDivRef.current);
+          }
           mixer = animations.mixer;
           const character = gltf.scene;
           setChar(character);
           scene.add(character);
           headBone = character.getObjectByName("spine006") || null;
-          screenLight = character.getObjectByName("screenlight") || null;
+          screenLight = (character.getObjectByName("screenlight") as LitMesh) || null;
           progress.loaded().then(() => {
             setTimeout(() => {
               light.turnOnLights();
@@ -116,8 +118,16 @@ const Scene = () => {
         landingDiv.addEventListener("touchstart", onTouchStart);
         landingDiv.addEventListener("touchend", onTouchEnd);
       }
+      // Skip the drawing work while the character is scrolled out of view.
+      let visible = true;
+      const visibility = new IntersectionObserver(
+        ([entry]) => (visible = entry.isIntersecting)
+      );
+      visibility.observe(renderer.domElement);
+
       const animate = () => {
         requestAnimationFrame(animate);
+        if (!visible) return;
         if (headBone) {
           handleHeadRotation(
             headBone,
@@ -129,7 +139,7 @@ const Scene = () => {
           );
           light.setPointLight(screenLight);
         }
-        const delta = clock.getDelta();
+        const delta = Math.min(clock.getDelta(), 0.1);
         if (mixer) {
           mixer.update(delta);
         }
@@ -138,6 +148,7 @@ const Scene = () => {
       animate();
       return () => {
         clearTimeout(debounce);
+        visibility.disconnect();
         scene.clear();
         renderer.dispose();
         window.removeEventListener("resize", () =>

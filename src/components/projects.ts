@@ -13,6 +13,27 @@ export interface Project {
 
 export const projects: Project[] = [
   {
+    name: "E-Optimizer",
+    category: "Energy optimization for ethanol plants",
+    description:
+      "A dashboard that estimates energy use and CO₂e emissions, then compares distillation settings to find a more efficient way to run the plant.",
+    highlights: [
+      "Neural network: test R² of 0.69 for electricity use, on synthetic data",
+      "Checks purity and recovery limits before suggesting a setting",
+      "LLM recommendations, with voice questions and spoken answers",
+      "220+ automated tests",
+    ],
+    tools: ["React", "TypeScript", "Python", "scikit-learn", "Supabase"],
+    accent: "var(--green)",
+    images: [
+      { label: "Home", src: "/images/eoptimizer-home.webp" },
+      { label: "Overview", src: "/images/eoptimizer-overview.webp" },
+      { label: "Models", src: "/images/eoptimizer-models.webp" },
+    ],
+    code: "https://github.com/lavanyath15-crypto/e-optimizer",
+    live: "https://e-optimizer-lava.netlify.app",
+  },
+  {
     name: "CivicConnect",
     category: "Civic issue reporting platform",
     description:
@@ -20,6 +41,7 @@ export const projects: Project[] = [
     highlights: [
       "7 roles, each with its own permissions",
       "Maps, photo evidence and anonymous reporting",
+      "Stage tracker, notifications and dark mode",
       "60 automated server tests",
     ],
     tools: ["React", "Node.js", "Express", "MongoDB", "JWT", "Leaflet"],
@@ -32,26 +54,6 @@ export const projects: Project[] = [
     ],
     code: "https://github.com/lavanyath15-crypto/Civic_connect",
     live: "https://civicconnect-three.vercel.app",
-  },
-  {
-    name: "E-Optimizer",
-    category: "Energy optimization for ethanol plants",
-    description:
-      "A dashboard that estimates energy use and CO₂e emissions, then compares distillation settings to find a more efficient way to run the plant.",
-    highlights: [
-      "Neural network: test R² of 0.69 for electricity use, on synthetic data",
-      "LLM recommendations in plain language",
-      "220+ automated tests",
-    ],
-    tools: ["React", "TypeScript", "Python", "scikit-learn", "Supabase"],
-    accent: "var(--green)",
-    images: [
-      { label: "Home", src: "/images/eoptimizer-home.webp" },
-      { label: "Overview", src: "/images/eoptimizer-overview.webp" },
-      { label: "Models", src: "/images/eoptimizer-models.webp" },
-    ],
-    code: "https://github.com/lavanyath15-crypto/e-optimizer",
-    live: "https://e-optimizer-lava.netlify.app",
   },
   {
     name: "Project Vayu",
@@ -76,6 +78,7 @@ export const projects: Project[] = [
       "Concurrent TCP scan of up to 22 common ports",
       "Q-learning attack simulation in 4 modelled environments",
       "Built-in AI security assistant",
+      "JWT sign-in with protected user profiles",
     ],
     tools: ["React", "FastAPI", "SQLAlchemy", "JWT"],
     accent: "var(--pink)",
@@ -87,7 +90,7 @@ export const projects: Project[] = [
     category: "Handwritten digit recognition",
     description:
       "A convolutional neural network (CNN) that reads handwritten digits.",
-    highlights: ["98.4% test accuracy", "Trained on the MNIST dataset"],
+    highlights: ["98.4% test accuracy", "Built on the MNIST dataset of handwritten digits"],
     tools: ["Python", "TensorFlow"],
     accent: "var(--lilac)",
     images: [{ label: "Illustration", src: "/images/project-digits.svg" }],

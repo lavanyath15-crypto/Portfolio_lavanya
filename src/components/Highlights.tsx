@@ -16,7 +16,7 @@ const stats = [
   { value: 5, label: "Projects built", note: "Web, AI, IoT and security" },
   { value: 2, label: "Live web apps", note: "Open them below" },
   { value: 2, label: "Internships", note: "Krutanic and Cisco (virtual)" },
-  { value: 4, label: "Hackathons", note: "Finalist at Nirman 4.0" },
+  { value: 6, label: "Hackathons & contests", note: "Finalist in 4 of them" },
 ];
 
 const Highlights = () => {

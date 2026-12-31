@@ -1,5 +1,6 @@
 import * as THREE from "three";
 import gsap from "gsap";
+import type { LitMesh } from "../Character/utils/lighting";
 
 let flickerTimer: number | undefined;
 
@@ -39,30 +40,31 @@ export function setCharTimeline(
       invalidateOnRefresh: true,
     },
   });
-  let screenLight: any, monitor: any;
-  character?.children.forEach((object: any) => {
+  let screenLight: LitMesh | undefined, monitor: LitMesh | undefined;
+  for (const object of character?.children ?? []) {
     if (object.name === "Plane004") {
-      object.children.forEach((child: any) => {
+      for (const child of object.children as LitMesh[]) {
         child.material.transparent = true;
         child.material.opacity = 0;
         if (child.material.name === "Material.027") {
           monitor = child;
           child.material.color.set("#FFFFFF");
         }
-      });
+      }
     }
     if (object.name === "screenlight") {
-      object.material.transparent = true;
-      object.material.opacity = 0;
-      object.material.emissive.set("#00f0ff");
-      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(object.material, {
+      screenLight = object as LitMesh;
+      const { material } = screenLight;
+      material.transparent = true;
+      material.opacity = 0;
+      material.emissive.set("#00f0ff");
+      gsap.timeline({ repeat: -1, repeatRefresh: true }).to(material, {
         emissiveIntensity: () => intensity * 8,
         duration: () => Math.random() * 0.6,
         delay: () => Math.random() * 0.1,
       });
-      screenLight = object;
     }
-  });
+  }
   const neckBone = character?.getObjectByName("spine005");
   if (window.innerWidth > 1024) {
     if (character) {
@@ -96,8 +98,8 @@ export function setCharTimeline(
         )
         .to(character.rotation, { y: 0.92, x: 0.12, delay: 3, duration: 3 }, 0)
         .to(neckBone!.rotation, { x: 0.6, delay: 2, duration: 3 }, 0)
-        .to(monitor.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
-        .to(screenLight.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
+        .to(monitor!.material, { opacity: 1, duration: 0.8, delay: 3.2 }, 0)
+        .to(screenLight!.material, { opacity: 1, duration: 0.8, delay: 4.5 }, 0)
         .fromTo(
           ".what-box-in",
           { display: "none" },
@@ -105,7 +107,7 @@ export function setCharTimeline(
           0
         )
         .fromTo(
-          monitor.position,
+          monitor!.position,
           { y: -10, z: 2 },
           { y: 0, z: 0, delay: 1.5, duration: 3 },
           0

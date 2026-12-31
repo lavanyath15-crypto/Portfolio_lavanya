@@ -2,6 +2,11 @@ import * as THREE from "three";
 import { RGBELoader } from "three-stdlib";
 import { gsap } from "gsap";
 
+export type LitMesh = THREE.Mesh<
+  THREE.BufferGeometry,
+  THREE.MeshStandardMaterial
+>;
+
 const setLighting = (scene: THREE.Scene) => {
   // Natural daylight directional light instead of purple
   const directionalLight = new THREE.DirectionalLight(0xffffff, 0);
@@ -38,8 +43,8 @@ const setLighting = (scene: THREE.Scene) => {
       scene.environmentRotation.set(5.76, 85.85, 1);
     });
 
-  function setPointLight(screenLight: any) {
-    if (screenLight && screenLight.material && screenLight.material.opacity > 0.9) {
+  function setPointLight(screenLight: LitMesh | null) {
+    if (screenLight && screenLight.material.opacity > 0.9) {
       pointLight.intensity = screenLight.material.emissiveIntensity * 20;
     } else {
       pointLight.intensity = 0;
