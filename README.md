@@ -1,65 +1,56 @@
-# My Portfolio Website - Overview 🚀
+# Lavanya Uikey | Portfolio
 
-This repository contains the open-source version of my personal portfolio website.  
-Feel free to explore the code and use it for learning and inspiration.
+My personal portfolio: a neubrutalist single-page site with an interactive 3D character and scroll animations.
 
----
+**Live site:** https://lavanya-portfolio-sage.vercel.app
 
-## ⚠️ Usage Notice
+## Featured projects
 
-This project is shared for learning purposes only.
+| Project | Built with | Links |
+| --- | --- | --- |
+| **E-Optimizer**: energy optimization for ethanol plants | React, TypeScript, Python, scikit-learn, Supabase | [Live](https://e-optimizer-lava.netlify.app) · [Code](https://github.com/lavanyath15-crypto/e-optimizer) |
+| **Project Vayu**: smart air quality monitoring and purification | ESP32, Java, Android, Firebase | |
+| **ART-AI**: autonomous red teaming AI | React, FastAPI, SQLAlchemy, JWT | [Code](https://github.com/lavanyath15-crypto/ART-AI) |
+| **Digit Classifier**: handwritten digit recognition | Python, TensorFlow | |
 
-Please do NOT:
-- Clone or replicate the full website or design
-- Repost it with minor content changes
-- Use this project for commercial/client work
-- Create tutorials or content using this exact project
+## Tech stack
 
-If you use parts of the code, you must provide proper credit linking back to the original repository.
+React, TypeScript, Vite, Three.js, React Three Fiber, Rapier physics and GSAP (ScrollTrigger, ScrollSmoother, SplitText).
 
-Build your own version — don’t just copy.
+## Run it locally
 
-— Moncy Yohannan
+You need [Node.js](https://nodejs.org) 20 or newer.
 
----
+```bash
+npm install
+npm run dev
+```
 
-## 🛠️ Instructions
+To check a production build:
 
-I have modified the GSAP Club plugins using trial versions.  
-⚠️ Note: Trial plugins cannot be used for production or hosting.
+```bash
+npm run build
+npm run preview
+```
 
-For official GSAP Club plugins, refer here:  
-https://gsap.com/docs/v3/Installation/
+## Where to edit
 
----
+| What | File |
+| --- | --- |
+| Projects | `src/components/Work.tsx` |
+| Experience and education | `src/components/Career.tsx` |
+| Achievements and certifications | `src/components/Achievements.tsx` |
+| Skills | `src/components/WhatIDo.tsx`, `src/components/TechStack.tsx` |
+| Contact links | `src/components/Contact.tsx`, `src/components/SocialIcons.tsx` |
+| Resume | `public/Lavanya_Uikey_Resume.pdf` |
+| Colours, borders and shadows | `src/index.css` |
 
-## ⚙️ Tech Stack
+Pushing to `main` deploys the live site through Vercel.
 
-React • TypeScript • GSAP • Three.js • WebGL • HTML • CSS • JavaScript
+## Contact
 
----
+[LinkedIn](https://linkedin.com/in/lavanya-uikey-680a86372) · [GitHub](https://github.com/lavanyath15-crypto) · [lavanyath15@gmail.com](mailto:lavanyath15@gmail.com)
 
-## 🎨 Assets Usage
+## Credits and license
 
-Some 3D assets included in this repository are free to use for learning purposes.
-
-However:
-
-- The original 3D avatar used on my live portfolio is NOT included in this repository
-- That avatar is a custom asset created over ~1 month
-- It is not open source and not available for reuse
-
-Any usage, extraction, or redistribution of that avatar from my live website is strictly prohibited.
-
----
-
-![Protfolio-Preview](https://github.com/user-attachments/assets/3c4557e7-6392-4928-b8a9-7b2476ef4edd)
-
----
-
-## 📄 License
-
-This project is licensed under the Personal Portfolio License (PPL) v1.0.
-
-See the LICENSE file for full details
-
+Based on the open-source portfolio by [Moncy Yohannan](https://www.moncy.dev), with a new design and content. The original code and 3D assets remain under the Personal Portfolio License (PPL) v1.0; see [LICENSE](LICENSE) before reusing anything from this repository.
