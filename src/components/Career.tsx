@@ -35,8 +35,8 @@ const entries = [
 
 const Career = () => {
   return (
-    <div className="career-section section-container" id="career">
-      <h2 className="section-heading">
+    <section className="career-section section-container" id="career">
+      <h2 className="section-heading reveal">
         Experience <span>&amp;</span> Education
       </h2>
       <div className="career-info">
@@ -44,19 +44,19 @@ const Career = () => {
           <div className="career-dot"></div>
         </div>
         {entries.map((entry) => (
-          <div className="career-info-box" key={entry.role}>
+          <div className="career-info-box reveal" key={entry.role}>
             <div className="career-info-in">
               <div className="career-role">
-                <h4>{entry.role}</h4>
-                <h5>{entry.place}</h5>
+                <h3>{entry.role}</h3>
+                <p>{entry.place}</p>
               </div>
-              <h3>{entry.date}</h3>
+              <p className="career-date">{entry.date}</p>
             </div>
-            <p>{entry.text}</p>
+            <p className="career-text">{entry.text}</p>
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 

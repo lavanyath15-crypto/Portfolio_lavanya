@@ -1,6 +1,4 @@
-import { useEffect, useRef } from "react";
 import "./styles/WhatIDo.css";
-import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 const skills = [
   {
@@ -14,7 +12,8 @@ const skills = [
       "HTML & CSS",
       "React",
       "FastAPI",
-      "Node.js (basics)",
+      "Node.js & Express",
+      "MongoDB",
       "Android",
       "Firebase",
       "Supabase",
@@ -41,28 +40,8 @@ const skills = [
 ];
 
 const WhatIDo = () => {
-  const boxRef = useRef<HTMLDivElement>(null);
-
-  // Touch screens have no hover, so a tap expands a card instead.
-  useEffect(() => {
-    const box = boxRef.current;
-    if (!box || !ScrollTrigger.isTouch) return;
-    const cards = Array.from(box.children);
-    cards.forEach((card) => card.classList.remove("what-noTouch"));
-    const onClick = (e: MouseEvent) => {
-      const clicked = (e.target as HTMLElement).closest(".what-content");
-      cards.forEach((card) =>
-        card === clicked
-          ? card.classList.toggle("what-content-active")
-          : card.classList.remove("what-content-active")
-      );
-    };
-    box.addEventListener("click", onClick);
-    return () => box.removeEventListener("click", onClick);
-  }, []);
-
   return (
-    <div className="whatIDO">
+    <section className="whatIDO">
       <div className="what-box">
         <h2 className="title">
           WHAT
@@ -72,9 +51,9 @@ const WhatIDo = () => {
         </h2>
       </div>
       <div className="what-box">
-        <div className="what-box-in" ref={boxRef}>
+        <div className="what-box-in">
           {skills.map((skill) => (
-            <div className="what-content what-noTouch" key={skill.title}>
+            <div className="what-content" key={skill.title}>
               <h3>{skill.title}</h3>
               <h4>{skill.subtitle}</h4>
               <p>{skill.text}</p>
@@ -89,7 +68,7 @@ const WhatIDo = () => {
           ))}
         </div>
       </div>
-    </div>
+    </section>
   );
 };
 

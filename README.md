@@ -8,6 +8,7 @@ My personal portfolio: a neubrutalist single-page site with an interactive 3D ch
 
 | Project | Built with | Links |
 | --- | --- | --- |
+| **CivicConnect**: civic issue reporting and university collaboration | React, Node.js, Express, MongoDB | [Live](https://civicconnect-three.vercel.app) · [Code](https://github.com/lavanyath15-crypto/Civic_connect) |
 | **E-Optimizer**: energy optimization for ethanol plants | React, TypeScript, Python, scikit-learn, Supabase | [Live](https://e-optimizer-lava.netlify.app) · [Code](https://github.com/lavanyath15-crypto/e-optimizer) |
 | **Project Vayu**: smart air quality monitoring and purification | ESP32, Java, Android, Firebase | |
 | **ART-AI**: autonomous red teaming AI | React, FastAPI, SQLAlchemy, JWT | [Code](https://github.com/lavanyath15-crypto/ART-AI) |
@@ -37,10 +38,12 @@ npm run preview
 
 | What | File |
 | --- | --- |
-| Projects | `src/components/Work.tsx` |
+| Projects | `src/components/projects.ts` (pictures in `public/images`) |
+| Headline numbers and ticker | `src/components/Highlights.tsx` |
 | Experience and education | `src/components/Career.tsx` |
 | Achievements and certifications | `src/components/Achievements.tsx` |
 | Skills | `src/components/WhatIDo.tsx`, `src/components/TechStack.tsx` |
+| Link preview (title, description, picture) | `index.html`, `public/images/social-preview.png` |
 | Contact links | `src/components/Contact.tsx`, `src/components/SocialIcons.tsx` |
 | Resume | `public/Lavanya_Uikey_Resume.pdf` |
 | Colours, borders and shadows | `src/index.css` |

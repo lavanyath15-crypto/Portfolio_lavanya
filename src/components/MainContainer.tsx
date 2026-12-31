@@ -2,6 +2,7 @@ import { lazy, PropsWithChildren, Suspense, useEffect, useState } from "react";
 import About from "./About";
 import Career from "./Career";
 import Achievements from "./Achievements";
+import Highlights from "./Highlights";
 import Contact from "./Contact";
 import Cursor from "./Cursor";
 import Landing from "./Landing";
@@ -10,6 +11,7 @@ import SocialIcons from "./SocialIcons";
 import WhatIDo from "./WhatIDo";
 import Work from "./Work";
 import setSplitText from "./utils/splitText";
+import { observeReveals } from "./utils/reveal";
 
 const TechStack = lazy(() => import("./TechStack"));
 
@@ -30,6 +32,8 @@ const MainContainer = ({ children }: PropsWithChildren) => {
     };
   }, [isDesktopView]);
 
+  useEffect(observeReveals, []);
+
   return (
     <div className="container-main">
       <Cursor />
@@ -42,6 +46,7 @@ const MainContainer = ({ children }: PropsWithChildren) => {
             <Landing>{!isDesktopView && children}</Landing>
             <About />
             <WhatIDo />
+            <Highlights />
             <Career />
             <Work />
             <Achievements />

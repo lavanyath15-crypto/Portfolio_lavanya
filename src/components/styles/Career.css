@@ -34,13 +34,13 @@
   align-items: center;
   gap: 20px;
 }
-.career-info-box p {
+.career-text {
   flex: 1;
   margin: 0;
-  font-size: 16px;
+  font-size: 17px;
   font-weight: 500;
 }
-.career-info h3 {
+.career-date {
   margin: 0;
   padding: 3px 10px;
   font-size: 16px;
@@ -49,20 +49,20 @@
   background: var(--green);
   border: var(--border);
 }
-.career-info-box:nth-child(3n) h3 {
+.career-info-box:nth-child(3n) .career-date {
   background: var(--pink);
 }
-.career-info-box:nth-child(3n + 1) h3 {
+.career-info-box:nth-child(3n + 1) .career-date {
   background: var(--blue);
 }
-.career-info h4 {
+.career-info h3 {
   margin: 0;
   font-family: var(--heading);
   font-size: 21px;
   font-weight: 400;
   line-height: 1.2;
 }
-.career-info h5 {
+.career-role p {
   margin: 6px 0 0;
   font-size: 16px;
   font-weight: 700;
@@ -88,7 +88,7 @@
   border: var(--border);
 }
 @media only screen and (max-width: 1400px) {
-  .career-info h4 {
+  .career-info h3 {
     font-size: 18px;
   }
   .career-info-in {

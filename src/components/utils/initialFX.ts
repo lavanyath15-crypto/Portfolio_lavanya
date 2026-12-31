@@ -1,14 +1,15 @@
 import { SplitText } from "gsap/SplitText";
 import gsap from "gsap";
-import { smoother } from "../Navbar";
+import { getSmoother } from "../Navbar";
+import { reducedMotion } from "./reveal";
 
 export function initialFX() {
   document.body.style.overflowY = "auto";
-  smoother.paused(false);
+  getSmoother().paused(false);
   document.getElementsByTagName("main")[0].classList.add("main-active");
 
-  var landingText = new SplitText(
-    [".landing-info h3", ".landing-intro h2", ".landing-intro h1"],
+  const landingText = new SplitText(
+    [".landing-role", ".landing-hello", ".landing-intro h1"],
     {
       type: "chars,lines",
       linesClass: "split-line",
@@ -28,9 +29,9 @@ export function initialFX() {
     }
   );
 
-  let TextProps = { type: "chars,lines", linesClass: "split-h2" };
+  const TextProps = { type: "chars,lines", linesClass: "split-h2" };
 
-  var landingText2 = new SplitText(".landing-h2-info", TextProps);
+  const landingText2 = new SplitText(".landing-h2-info", TextProps);
   gsap.fromTo(
     landingText2.chars,
     { opacity: 0, y: 80, filter: "blur(5px)" },
@@ -46,7 +47,14 @@ export function initialFX() {
   );
 
   gsap.fromTo(
-    [".header", ".icons-section"],
+    [
+      ".header",
+      ".icons-section",
+      ".landing-status",
+      ".landing-pitch",
+      ".landing-actions",
+      ".landing-shapes",
+    ],
     { opacity: 0 },
     {
       opacity: 1,
@@ -56,13 +64,13 @@ export function initialFX() {
     }
   );
 
-  var landingText3 = new SplitText(".landing-h2-info-1", TextProps);
+  const landingText3 = new SplitText(".landing-h2-info-1", TextProps);
 
-  LoopText(landingText2, landingText3);
+  if (!reducedMotion()) LoopText(landingText2, landingText3);
 }
 
 function LoopText(Text1: SplitText, Text2: SplitText) {
-  var tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
+  const tl = gsap.timeline({ repeat: -1, repeatDelay: 1 });
   const delay = 4;
   const delay2 = delay * 2 + 1;
 

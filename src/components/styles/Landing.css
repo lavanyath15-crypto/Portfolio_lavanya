@@ -18,13 +18,32 @@
   width: 230px;
   height: 230px;
   z-index: 1;
-  background-color: var(--yellow);
-  border: var(--border);
-  border-radius: 50%;
   top: 50%;
   left: 50%;
   transform: translate(-50%, 100%) scale(1.4);
   opacity: 0;
+}
+.character-rim::before,
+.character-rim::after {
+  content: "";
+  position: absolute;
+  border-radius: 50%;
+}
+/* Slowly turning burst behind the circle */
+.character-rim::before {
+  inset: -11%;
+  background: url("/images/burst.svg") center / contain no-repeat;
+  animation: spin 40s linear infinite;
+}
+.character-rim::after {
+  inset: 0;
+  background: var(--yellow);
+  border: var(--border);
+}
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
 }
 .character-model {
   height: 80vh;
@@ -36,7 +55,7 @@
   left: 50%;
   z-index: 0;
   bottom: 50px;
-  pointer-events: inherit;
+  pointer-events: none;
 }
 /* Ledge that hides the model below the hero on small screens */
 .character-model::before {
@@ -65,6 +84,7 @@
   z-index: 3;
   transform: translate(-50%, -50%);
   border-radius: 50%;
+  pointer-events: auto;
 }
 .landing-intro {
   position: absolute;
@@ -72,8 +92,9 @@
   top: 90px;
   left: 0;
 }
-.landing-intro h2,
-.landing-info h3 {
+.landing-hello,
+.landing-role,
+.landing-status {
   width: fit-content;
   margin: 0;
   padding: 3px 12px;
@@ -85,11 +106,11 @@
   border: var(--border);
   box-shadow: var(--shadow-small);
 }
-.landing-intro h2 {
+.landing-hello {
   background: var(--pink);
   transform: rotate(-3deg);
 }
-.landing-info h3 {
+.landing-role {
   background: var(--green);
 }
 .landing-intro h1 {
@@ -104,7 +125,8 @@
   bottom: 75px;
   z-index: 9;
 }
-.landing-info h2 {
+.landing-swap {
+  font-family: var(--heading);
   display: grid;
   width: fit-content;
   margin: 10px 0 0;
@@ -118,8 +140,73 @@
   overflow: hidden;
 }
 /* Both words share one cell and swap places */
-.landing-info h2 > div {
+.landing-swap > div {
   grid-area: 1 / 1;
+}
+.landing-status {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  position: absolute;
+  top: 1px;
+  left: 124px;
+  background: var(--white);
+}
+.landing-status::before {
+  content: "";
+  width: 11px;
+  height: 11px;
+  background: #18b368;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  animation: pulse 1.6s ease-in-out infinite;
+}
+@media screen and (max-width: 359px) {
+  .landing-status {
+    display: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .landing-h2-info-1 {
+    display: none;
+  }
+}
+@keyframes pulse {
+  50% {
+    transform: scale(0.65);
+  }
+}
+.landing-pitch {
+  display: none;
+  margin: 20px 0 0;
+  font-size: 18px;
+  font-weight: 500;
+  line-height: 1.45;
+}
+.landing-actions {
+  display: flex;
+  gap: 12px;
+  margin-top: 18px;
+}
+/* Loose stickers around the character */
+.landing-shapes {
+  display: none;
+}
+.landing-shapes svg,
+.shape-ring {
+  position: absolute;
+  box-sizing: border-box;
+  overflow: visible;
+  stroke: var(--ink);
+  stroke-width: 5;
+  stroke-linejoin: round;
+  animation: float 6s ease-in-out infinite;
+}
+@keyframes float {
+  50% {
+    translate: 0 -16px;
+    rotate: 14deg;
+  }
 }
 @media screen and (min-width: 768px) {
   .character-rim {
@@ -129,7 +216,7 @@
   .landing-intro h1 {
     font-size: 54px;
   }
-  .landing-info h2 {
+  .landing-swap {
     font-size: 44px;
   }
 }
@@ -156,20 +243,65 @@
   .landing-info {
     bottom: auto;
     top: 50%;
-    left: 70%;
+    left: 71%;
     z-index: inherit;
     transform: translateY(-50%);
   }
   .landing-intro h1 {
     font-size: 3.7vw;
   }
-  .landing-info h2 {
+  .landing-pitch {
+    display: block;
+  }
+  .landing-actions {
+    flex-wrap: wrap;
+  }
+  .landing-status {
+    position: static;
+    margin-top: 18px;
+    font-size: 15px;
+  }
+  .landing-shapes {
+    display: block;
+  }
+  .landing-shapes .shape-star {
+    top: 17%;
+    right: 9%;
+    width: 92px;
+    fill: var(--pink);
+  }
+  .landing-shapes .shape-wave {
+    top: 21%;
+    left: 5%;
+    width: 150px;
+    fill: none;
+    stroke-width: 10;
+    animation-delay: -2s;
+  }
+  .landing-shapes .shape-plus {
+    bottom: 13%;
+    left: 19%;
+    width: 62px;
+    fill: var(--green);
+    animation-delay: -4s;
+  }
+  .shape-ring {
+    right: 25%;
+    top: 14%;
+    width: 46px;
+    height: 46px;
+    background: var(--lilac);
+    border: var(--border);
+    border-radius: 50%;
+    animation-delay: -3s;
+  }
+  .landing-swap {
     font-size: 2.6vw;
   }
 }
 @media screen and (min-width: 1600px) {
-  .landing-intro h2,
-  .landing-info h3 {
+  .landing-hello,
+  .landing-role {
     font-size: 24px;
   }
 }

@@ -7,7 +7,7 @@ const groups = [
     title: "Hackathons",
     icon: <FaTrophy />,
     items: [
-      { name: "Nirman 4.0 Hackathon", detail: "Finalist" },
+      { name: "Nirman 4.0 Hackathon", detail: "Finalist", top: true },
       { name: "Unleash LLM", detail: "Cleared Round 2" },
       { name: "Smart India Hackathon (SIH)", detail: "Participant" },
       { name: "PCCOE International Grand Hackathon", detail: "Participant" },
@@ -39,20 +39,26 @@ const groups = [
 
 const Achievements = () => {
   return (
-    <div className="achievements-section section-container" id="achievements">
-      <h2 className="section-heading">
+    <section
+      className="achievements-section section-container"
+      id="achievements"
+    >
+      <h2 className="section-heading reveal">
         Achievements <span>&amp;</span> Training
       </h2>
       <div className="achievements-grid">
         {groups.map((group) => (
-          <div className="achievement-card" key={group.title}>
+          <div className="achievement-card reveal" key={group.title}>
             <div className="card-header">
               <div className="card-icon">{group.icon}</div>
               <h3>{group.title}</h3>
             </div>
             <ul className="achievement-list">
               {group.items.map((item) => (
-                <li key={item.name}>
+                <li
+                  key={item.name}
+                  className={"top" in item ? "achievement-top" : undefined}
+                >
                   <h4>{item.name}</h4>
                   <p>{item.detail}</p>
                 </li>
@@ -61,7 +67,7 @@ const Achievements = () => {
           </div>
         ))}
       </div>
-    </div>
+    </section>
   );
 };
 
